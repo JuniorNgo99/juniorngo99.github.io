@@ -2,21 +2,20 @@
 <html lang="vi">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Vòng Quay May Mắn</title>
+    <title>Tuổi Thơ - Truyện Tranh, Hoạt Hình & K-Pop</title>
 
     <meta name="description"
-          content="Website vòng quay may mắn với 6 phần thưởng và âm nhạc.">
-
-    <meta name="author"
-          content="Website Của Tôi">
+          content="Website lưu giữ những ký ức tuổi thơ qua truyện tranh, hoạt hình và âm nhạc K-Pop.">
 
     <link rel="stylesheet"
-          href="text.css">
+          href="text1.css">
+
 </head>
 
 
@@ -29,25 +28,25 @@
 <header>
 
     <div class="logo">
-        🌸 Trang Chủ
+        📚 Tuổi Thơ
     </div>
 
     <nav>
 
         <a href="index.html">
-            Trang chủ
+            🏠 Trang chủ
         </a>
 
-        <a href="gioithieu.html">
-            Giới thiệu
+        <a href="truyentranh.html">
+            📖 Truyện tranh
         </a>
 
-        <a href="dichvu.html">
-            Dịch vụ
+        <a href="hoathinh.html">
+            🎬 Hoạt hình
         </a>
 
-        <a href="lienhe.html">
-            Liên hệ
+        <a href="kyuc.html">
+            🎵 Ký ức K-Pop
         </a>
 
     </nav>
@@ -65,19 +64,26 @@
 
         <div class="left">
 
+            <p class="small-title">
+                ✨ CHÀO MỪNG BẠN TRỞ LẠI
+            </p>
+
             <h1>
-                Xin chào 👋
+                📚 Tuổi Thơ
+                <br>
+                Của Chúng Ta
             </h1>
 
             <p>
-                Chào mừng bạn đến với website của mình.
-                Hãy thử vận may bằng vòng quay bên dưới nhé! 🎁
+                Cùng trở về những ngày tháng hồn nhiên
+                qua truyện tranh, hoạt hình và những
+                giai điệu K-Pop từng làm nên tuổi trẻ. 💖
             </p>
 
             <a href="#vong-quay"
                class="btn">
 
-                🎡 Bắt đầu
+                🎡 Khám phá ngay
 
             </a>
 
@@ -87,199 +93,145 @@
         <div class="right">
 
             <img
-        src="hinh nen.png"
-        alt="Laptop công nghệ">
-
+                src="hinh nen.png"
+                alt="Thế giới tuổi thơ">
         </div>
-
     </div>
-
 </section>
-
-
-<!-- ==================================================
-     VÒNG QUAY MAY MẮN
-================================================== -->
-
+<section class="intro">
+    <p class="small-title">
+        💖 KÝ ỨC
+    </p>
+    <h2>
+        Một vé trở về tuổi thơ
+    </h2>
+    <p>
+        Có những cuốn truyện chỉ cần nhìn thấy bìa,
+        một bộ phim chỉ cần nghe nhạc mở đầu,
+        hay một bài hát K-Pop chỉ cần vang lên vài giây
+        cũng đủ đưa chúng ta trở về những ngày tháng
+        vô tư và hồn nhiên.
+    </p>
+    <p>
+        Website này là một góc nhỏ để lưu giữ
+        những ký ức đẹp ấy.
+    </p>
+</section>
 <section class="lucky-wheel"
          id="vong-quay">
 
-    <h2>
-        🎡 Vòng Quay May Mắn
-    </h2>
-
-    <p class="wheel-description">
-        Quay thử xem hôm nay bạn nhận được gì! 🎁
+    <p class="small-title">
+        🎡 TRÒ CHƠI 1
     </p>
-
-
+    <h2>
+        Vòng Quay Tuổi Thơ
+    </h2>
+    <p class="wheel-description">
+        Quay thử xem hôm nay bạn sẽ nhớ đến điều gì! 🎁
+    </p>
     <div class="wheel-container">
-
-        <!-- MŨI TÊN -->
-
-        <div class="pointer">
-            ▼
+        <div class="pointer"> ▼
         </div>
-
-
-        <!-- VÒNG QUAY -->
-
         <canvas
             id="wheel"
             width="600"
             height="600">
         </canvas>
-
     </div>
-
-
-    <!-- NÚT QUAY -->
-
     <button
         id="spin"
         type="button">
-
-        🎯 QUAY NGAY
-
+        🎡 QUAY NGAY
     </button>
-
-
-    <!-- KẾT QUẢ -->
-
     <div id="result">
-
-        Hãy bấm QUAY NGAY để bắt đầu! 🎁
-
+        Hãy quay để mở một ký ức!
     </div>
-
 </section>
-
-
-<!-- ==================================================
-     NHẠC
-     
-     6 file nhạc phải nằm cùng thư mục với index.html
-================================================== -->
-
-<audio
-    id="music1"
-    src="1.mp3"
-    preload="auto">
-</audio>
-
-<audio
-    id="music2"
-    src="2.mp3"
-    preload="auto">
-</audio>
-
-<audio
-    id="music3"
-    src="3.mp3"
-    preload="auto">
-</audio>
-
-<audio
-    id="music4"
-    src="4.mp3"
-    preload="auto">
-</audio>
-
-<audio
-    id="music5"
-    src="5.mp3"
-    preload="auto">
-</audio>
-
-<audio
-    id="music6"
-    src="6.mp3"
-    preload="auto">
-</audio>
-
-
-<!-- ==================================================
-     CARDS
-================================================== -->
-
-<section class="cards">
-
-    <div class="card">
-
-        <div class="card-icon">
-            🎨
-        </div>
-
-        <h2>
-            Thiết kế đẹp
-        </h2>
-
-        <p>
-            Giao diện hiện đại,
-            dễ sử dụng và thân thiện.
-        </p>
-
-    </div>
-
-
-    <div class="card">
-
-        <div class="card-icon">
-            ⚡
-        </div>
-
-        <h2>
-            Tốc độ cao
-        </h2>
-
-        <p>
-            Tối ưu tốc độ tải trang
-            và trải nghiệm người dùng.
-        </p>
-
-    </div>
-
-
-    <div class="card">
-
-        <div class="card-icon">
-            📱
-        </div>
-
-        <h2>
-            Responsive
-        </h2>
-
-        <p>
-            Hiển thị đẹp trên điện thoại,
-            máy tính bảng và máy tính.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- ==================================================
-     FOOTER
-================================================== -->
-
-<footer>
-
-    <p>
-        © 2026 Website Của Tôi
-        - Thiết kế bằng HTML, CSS & JavaScript ❤️
+<section class="lucky-wheel music-section"
+         id="vong-quay-am-nhac">
+    <p class="small-title">
+        🎵 TRÒ CHƠI 2
     </p>
-
+    <h2>
+        Vòng Quay Âm Nhạc
+    </h2>
+    <p class="wheel-description">
+        Quay để chọn ngẫu nhiên một trong 6 bài hát! 🎶
+    </p>
+    <div class="wheel-container">
+        <div class="pointer"> ▼
+        </div>
+        <canvas
+            id="musicWheel"
+            width="600"
+            height="600">
+        </canvas>
+    </div>
+    <button
+        id="musicSpin"
+        type="button">
+        🎵 QUAY NHẠC
+    </button>
+    <div id="musicResult">
+        🎵 Hãy bấm "QUAY NHẠC" để bắt đầu!
+    </div>
+</section>
+<section class="cards">
+    <div class="card">
+        <div class="card-icon">
+            📖
+        </div>
+        <h2>
+            Truyện tranh
+        </h2>
+        <p>
+            Những câu chuyện và nhân vật
+            từng đồng hành với tuổi thơ.
+        </p>
+        <a href="truyentranh.html"
+           class="text-link">
+            Khám phá →
+        </a>
+    </div>
+    <div class="card">
+        <div class="card-icon">
+            🎬
+        </div>
+        <h2>
+            Hoạt hình
+        </h2>
+        <p>
+            Những nhân vật hoạt hình
+            không thể nào quên.
+        </p>
+        <a href="hoathinh.html"
+           class="text-link">
+            Xem thêm →
+        </a>
+    </div>
+    <div class="card">
+        <div class="card-icon">
+            🎵
+        </div>
+        <h2>
+            K-Pop
+        </h2>
+        <p>
+            BTS, T-ARA, GOT7, EXO và
+            những nhóm nhạc đáng nhớ.
+        </p>
+        <a href="kyuc.html"
+           class="text-link">
+            Ký ức K-Pop →
+        </a>
+    </div>
+</section>
+<footer>
+    <p>
+        Tuổi Thơ - Truyện Tranh,
+        Hoạt Hình & K-Pop ❤️
+    </p>
 </footer>
-
-
-<!-- ==================================================
-     JAVASCRIPT
-================================================== -->
-
-<script src="script.js"></script>
-
+<script src="script1.js"></script>
 </body>
-
 </html>

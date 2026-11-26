@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ký Ức K-Pop - Tuổi Thơ</title>
+
+    <meta name="description"
+          content="Ký ức K-Pop với BTS, T-ARA, GOT7, MONSTA X, Wanna One, SEVENTEEN và EXO.">
+
+    <link rel="stylesheet"
+          href="text1.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        📚 Tuổi Thơ
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Trang chủ
+        </a>
+
+        <a href="truyentranh.html">
+            📖 Truyện tranh
+        </a>
+
+        <a href="hoathinh.html">
+            🎬 Hoạt hình
+        </a>
+
+        <a href="kyuc.html">
+            🎵 Ký ức K-Pop
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<section class="page-banner">
+
+    <p class="small-title">
+        💜 K-POP MEMORIES
+    </p>
+
+    <h1>
+        🎵 Ký Ức K-Pop
+    </h1>
+
+    <p>
+        Những nhóm nhạc đã đi cùng tuổi trẻ của chúng ta
+    </p>
+
+</section>
+
+
+
+<section class="intro">
+
+    <p class="small-title">
+        🎧 A PIECE OF YOUTH
+    </p>
+
+    <h2>
+        Một thời K-Pop
+    </h2>
+
+    <p>
+        Có những bài hát chỉ cần nghe lại một vài giây
+        là cả một khoảng thời gian lại hiện về.
+    </p>
+
+    <p>
+        BTS, T-ARA, GOT7, MONSTA X, Wanna One,
+        SEVENTEEN và EXO đã tạo nên rất nhiều
+        khoảnh khắc đáng nhớ.
+    </p>
+
+</section>
+
+
+
+<section class="kpop-section">
+<h2 class="section-title">
+    💜 Những Nhóm Nhạc Đáng Nhớ
+</h2>
+
+<div class="kpop-grid">
+
+    <!-- BTS -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h1.jpg" alt="BTS">
+            <div class="image-placeholder">💜 BTS</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>BTS</h2>
+            <p class="artist-year">⭐ Nhóm nhạc Hàn Quốc</p>
+            <p>Những giai điệu, sân khấu và kỷ niệm đã trở thành một phần đặc biệt của tuổi trẻ.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="bts" src="nhac/bts.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('bts', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- T-ARA -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h4.jpg" alt="T-ARA">
+            <div class="image-placeholder">👑 T-ARA</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>T-ARA</h2>
+            <p class="artist-year">👑 Nhóm nhạc nữ</p>
+            <p>Những giai điệu đầy hoài niệm gắn liền với một thời K-Pop.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="tara" src="nhac/tara.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('tara', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- GOT7 -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h8.jpg" alt="GOT7">
+            <div class="image-placeholder">💚 GOT7</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>GOT7</h2>
+            <p class="artist-year">💚 Nhóm nhạc K-Pop</p>
+            <p>Năng lượng trẻ trung, những màn trình diễn và những ký ức thanh xuân.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="got7" src="nhac/got7.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('got7', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- MONSTA X -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h3.jpg" alt="MONSTA X">
+            <div class="image-placeholder">🔥 MONSTA X</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>MONSTA X</h2>
+            <p class="artist-year">🔥 Nhóm nhạc K-Pop</p>
+            <p>Âm nhạc mạnh mẽ và những sân khấu đầy năng lượng.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="monstax" src="nhac/monstax.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('monstax', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 2NE1 -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h2.png" alt="2NE1">
+            <div class="image-placeholder">🖤 2NE1</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>2NE1</h2>
+            <p class="artist-year">🖤 Nhóm nhạc nữ</p>
+            <p>Một biểu tượng K-Pop với phong cách cá tính và những ca khúc đầy dấu ấn.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="2ne1" src="nhac/2ne1.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('2ne1', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- SEVENTEEN -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h2.jpg" alt="SEVENTEEN">
+            <div class="image-placeholder">💎 SEVENTEEN</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>SEVENTEEN</h2>
+            <p class="artist-year">💎 Nhóm nhạc K-Pop</p>
+            <p>Những màn trình diễn trẻ trung, năng lượng và tinh thần đồng đội.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="seventeen" src="nhac/seventeen.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('seventeen', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- EXO -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h1.png" alt="EXO">
+            <div class="image-placeholder">⭐ EXO</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>EXO</h2>
+            <p class="artist-year">⭐ Nhóm nhạc K-Pop</p>
+            <p>Những ca khúc và sân khấu từng tạo nên rất nhiều ký ức đẹp.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="exo" src="nhac/exo.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('exo', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- F.T. Island -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h5.jpg" alt="F.T. Island">
+            <div class="image-placeholder">💜 F.T. Island</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>F.T. Island</h2>
+            <p class="artist-year">💜 Nhóm nhạc K-Pop</p>
+            <p>Một cái tên mang đến thêm những màu sắc và kỷ niệm cho hành trình K-Pop.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="fland" src="nhac/fland.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('fland', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- SNSD -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h3.png" alt="SNSD">
+            <div class="image-placeholder">💗 SNSD</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>SNSD</h2>
+            <p class="artist-year">💗 Nhóm nhạc nữ</p>
+            <p>Những ca khúc quen thuộc của SNSD gắn liền với một thời K-Pop đáng nhớ.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="snsd" src="nhac/snsd.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('snsd', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- SUPER JUNIOR -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h4.png" alt="Super Junior">
+            <div class="image-placeholder">💙 SUPER JUNIOR</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>Super Junior</h2>
+            <p class="artist-year">💙 Nhóm nhạc K-Pop</p>
+            <p>Những ca khúc và sân khấu huyền thoại đã trở thành một phần ký ức của nhiều thế hệ fan.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="superjunior" src="nhac/superjunior.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('superjunior', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- NU'EST -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h6.jpg" alt="NU'EST">
+            <div class="image-placeholder">💛 NU'EST</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>NU'EST</h2>
+            <p class="artist-year">💛 Nhóm nhạc K-Pop</p>
+            <p>Thêm một mảnh ghép đặc biệt vào những ký ức K-Pop của tuổi trẻ.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="nuster" src="nhac/nuster.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('nuster', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+
+    <!-- BIGBANG -->
+    <div class="kpop-card">
+        <div class="artist-image">
+            <img src="h7.jpg" alt="BIGBANG">
+            <div class="image-placeholder">👑 BIGBANG</div>
+        </div>
+
+        <div class="artist-info">
+            <h2>BIGBANG</h2>
+            <p class="artist-year">👑 Nhóm nhạc K-Pop</p>
+            <p>Những giai điệu và phong cách đặc trưng tạo nên dấu ấn khó quên trong lịch sử K-Pop.</p>
+            <p class="song-name">🎵 Bài hát của bạn</p>
+
+            <audio id="bigbang" src="nhac/bigbang.mp3"></audio>
+
+            <button class="music-button" onclick="playMusic('bigbang', this)">
+                ▶️ Phát nhạc
+            </button>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        Tuổi Thơ - Truyện Tranh,
+        Hoạt Hình & K-Pop ❤️
+    </p>
+
+</footer>
+
+
+<script>
+
+let currentAudio = null;
+
+let currentButton = null;
+
+
+function playMusic(id, button) {
+
+    const audio =
+        document.getElementById(id);
+
+
+    if (
+        currentAudio &&
+        currentAudio !== audio
+    ) {
+
+        currentAudio.pause();
+
+        currentAudio.currentTime = 0;
+
+        if (currentButton) {
+
+            currentButton.innerHTML =
+                "▶️ Phát nhạc";
+
+        }
+
+    }
+
+
+    if (!audio.paused) {
+
+        audio.pause();
+
+        button.innerHTML =
+            "▶️ Phát nhạc";
+
+        return;
+
+    }
+
+
+    audio.play()
+        .then(function () {
+
+            currentAudio = audio;
+
+            currentButton = button;
+
+            button.innerHTML =
+                "⏸️ Đang phát";
+
+            showMemory(id);
+
+        })
+        .catch(function () {
+
+            alert(
+                "⚠️ Chưa tìm thấy file nhạc.\n\n" +
+                "Hãy kiểm tra file:\n" +
+                "nhac/" + id + ".mp3"
+            );
+
+        });
+
+}
+
+
+function showMemory(id) {
+
+    const memories = {
+
+        bts:
+        "💜 BTS — Một giai điệu vang lên, những kỷ niệm về một thời thanh xuân lại trở về.",
+
+        tara:
+        "👑 T-ARA — Những ca khúc quen thuộc mang theo cảm giác hoài niệm của một thời K-Pop.",
+
+        got7:
+        "💚 GOT7 — Năng lượng trẻ trung và những khoảnh khắc vui vẻ của tuổi trẻ.",
+
+        monstax:
+        "🔥 MONSTA X — Những sân khấu mạnh mẽ và những giai điệu đầy cá tính.",
+
+        wannaone:
+        "💙 Wanna One — Một chương thanh xuân đẹp và những kỷ niệm khó quên.",
+
+        seventeen:
+        "💎 SEVENTEEN — Những màn trình diễn tràn đầy năng lượng và tình bạn.",
+
+        exo:
+        "⭐ EXO — Những giai điệu quen thuộc đưa chúng ta trở lại những năm tháng tuổi trẻ."
+    };
+
+
+    document.getElementById(
+        "memoryText"
+    ).textContent =
+        memories[id];
+
+
+    document
+        .querySelector(".memory-box")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

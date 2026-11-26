@@ -1,0 +1,976 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f3;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #15191c;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #39d98a;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #39d98a;
+}
+
+/* HERO */
+
+.hero {
+    padding: 70px 7%;
+    background: linear-gradient(
+        135deg,
+        #0f5132,
+        #087f8c,
+        #1769aa
+    );
+    color: white;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.left,
+.right {
+    width: 50%;
+}
+
+.left h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.left p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.right img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 25px;
+    display: block;
+    margin: auto;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #19a974;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #087f8c;
+}
+
+/* INTRO */
+
+.intro {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.intro h2 {
+    color: #087f8c;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    color: #555;
+    margin-bottom: 12px;
+}
+
+/* PAGE BANNER */
+
+.page-banner {
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #15191c,
+        #075985,
+        #0f5132
+    );
+}
+
+.page-banner h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.page-banner p {
+    color: #dce7eb;
+}
+
+.small-title {
+    color: #39d98a;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 60px 7%;
+}
+
+.about-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+}
+
+.about-text,
+.about-box {
+    flex: 1;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.about-text h2,
+.about-box h2 {
+    color: #075985;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.about-box {
+    text-align: center;
+}
+
+.big-icon {
+    font-size: 70px;
+}
+
+/* VÒNG QUAY */
+
+.lucky-wheel {
+    padding: 70px 20px;
+    text-align: center;
+    background: #e5f1eb;
+}
+
+.lucky-wheel h2 {
+    color: #075985;
+    font-size: 38px;
+}
+
+.wheel-description {
+    color: #555;
+    margin: 10px 0 30px;
+}
+
+.wheel-container {
+    width: 600px;
+    max-width: 90vw;
+    margin: auto;
+    position: relative;
+}
+
+#wheel {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 50%;
+    border: 8px solid #222;
+}
+
+.pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #19a974;
+    font-size: 45px;
+}
+
+#spin {
+    margin-top: 30px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #1769aa;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#spin:hover {
+    background: #19a974;
+}
+
+#spin:disabled {
+    opacity: 0.5;
+}
+
+#result {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #222;
+    color: #39d98a;
+    border-radius: 15px;
+    font-size: 18px;
+}
+
+/* CARDS */
+
+.cards {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    color: #075985;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #0b7a5c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* SERVICES */
+
+.services {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: #075985;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border-top: 4px solid #19a974;
+}
+
+.service-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.service-card h2 {
+    color: #075985;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* KPOP */
+
+.kpop-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.kpop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.kpop-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 45% 55%;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.artist-image {
+    min-height: 300px;
+    background: linear-gradient(
+        135deg,
+        #0f5132,
+        #087f8c,
+        #1769aa
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.artist-info {
+    padding: 25px;
+}
+
+.artist-info h2 {
+    color: #075985;
+    font-size: 30px;
+}
+
+.artist-year {
+    color: #777;
+    font-size: 14px;
+}
+
+.artist-info p {
+    color: #555;
+    margin: 12px 0;
+}
+
+.song-name {
+    color: #0b7a5c !important;
+    font-weight: bold;
+}
+
+.music-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #1769aa;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.music-button:hover {
+    background: #19a974;
+}
+
+/* MEMORY */
+
+.memory-box {
+    max-width: 850px;
+    margin: 30px auto 70px;
+    padding: 45px 25px;
+    text-align: center;
+    background: white;
+    border-radius: 25px;
+    border: 3px solid #19a974;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.memory-icon {
+    font-size: 65px;
+}
+
+.memory-box h2 {
+    color: #075985;
+    margin: 10px 0;
+}
+
+.memory-box p {
+    color: #555;
+}
+
+/* FOOTER */
+
+footer {
+    background: #15191c;
+    color: #ddd;
+    text-align: center;
+    padding: 25px 20px;
+    border-top: 3px solid #19a974;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left,
+    .right {
+        width: 100%;
+        text-align: center;
+    }
+
+    .left h1 {
+        font-size: 42px;
+    }
+
+    .about-content {
+        flex-direction: column;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kpop-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpop-card {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-image {
+        min-height: 250px;
+    }
+
+    .artist-image img {
+        min-height: 250px;
+    }
+
+    .intro {
+        margin: 35px 15px;
+        padding: 25px;
+    }
+
+    .left h1 {
+        font-size: 35px;
+    }
+
+}
+/* =========================
+   TRANG TRUYỆN TRANH
+========================= */
+
+.comic-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.comic-section > h2 {
+    text-align: center;
+    color: #075985;
+    font-size: 38px;
+}
+
+.comic-intro {
+    text-align: center;
+    color: #666;
+    margin: 10px 0 40px;
+}
+
+.comic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.comic-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.comic-image {
+    height: 230px;
+    background: linear-gradient(
+        135deg,
+        #0f5132,
+        #087f8c,
+        #1769aa
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.comic-placeholder {
+    color: white;
+    text-align: center;
+    font-size: 25px;
+}
+
+.comic-info {
+    padding: 25px;
+}
+
+.comic-info h3 {
+    color: #075985;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.comic-info p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.read-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #1769aa;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.read-button:hover {
+    background: #19a974;
+}
+
+
+/* =========================
+   KHUNG ĐỌC TRUYỆN
+========================= */
+
+.reader {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    padding: 25px;
+
+    background: rgba(0,0,0,0.8);
+
+    justify-content: center;
+    align-items: center;
+
+    overflow-y: auto;
+}
+
+.reader-box {
+    width: 900px;
+    max-width: 100%;
+
+    background: #f5f7f8;
+
+    border-radius: 25px;
+
+    padding: 30px;
+
+    position: relative;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.5);
+}
+
+.close-reader {
+    position: absolute;
+
+    right: 20px;
+    top: 15px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #202428;
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.reader-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reader-header h2 {
+    color: #075985;
+    font-size: 30px;
+}
+
+.reader-header p {
+    color: #666;
+}
+
+.comic-page {
+    width: 100%;
+    min-height: 350px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.comic-page img {
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+.page-placeholder {
+    text-align: center;
+    color: #777;
+    font-size: 25px;
+    padding: 50px;
+}
+
+.story-text {
+    background: white;
+
+    margin-top: 20px;
+
+    padding: 25px;
+
+    border-left: 5px solid #19a974;
+
+    border-radius: 15px;
+}
+
+.story-text p {
+    color: #333;
+    font-size: 18px;
+}
+
+.reader-controls {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.reader-controls button {
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #1769aa;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.reader-controls button:hover {
+    background: #19a974;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .comic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reader {
+        padding: 10px;
+    }
+
+    .reader-box {
+        padding: 20px;
+    }
+
+    .reader-controls {
+        flex-direction: column;
+    }
+
+    .reader-controls button {
+        width: 100%;
+    }
+
+}
+/* ==================================================
+   VÒNG QUAY ÂM NHẠC
+================================================== */
+
+.music-section {
+    margin-top: 70px;
+    padding: 40px 20px 80px;
+    text-align: center;
+}
+
+.music-section .wheel-container {
+    position: relative;
+    width: 620px;
+    max-width: 95vw;
+    aspect-ratio: 1 / 1;
+    margin: 30px auto;
+}
+
+.music-section canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+/* ==================================================
+   NÚT QUAY NHẠC
+================================================== */
+
+#musicSpin {
+    margin-top: 25px;
+
+    padding: 15px 40px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #8e5de7,
+        #c084fc
+    );
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 15px
+        rgba(142, 93, 231, 0.35);
+
+    transition: 0.2s;
+}
+
+#musicSpin:hover {
+    transform: scale(1.05);
+}
+
+#musicSpin:active {
+    transform: scale(0.98);
+}
+
+#musicSpin:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==================================================
+   KẾT QUẢ NHẠC
+================================================== */
+
+#musicResult {
+    margin: 25px auto 0;
+
+    min-height: 80px;
+
+    padding: 18px 25px;
+
+    width: 90%;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 20px;
+
+    color: #444;
+
+    font-size: 18px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.12);
+}
+
+#musicResult strong {
+    color: #8e5de7;
+    font-size: 24px;
+}
+
+.music-status {
+    color: #777;
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .music-section {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .music-section .wheel-container {
+        width: 95vw;
+    }
+
+    #musicSpin {
+        font-size: 18px;
+        padding: 13px 32px;
+    }
+
+    #musicResult {
+        font-size: 16px;
+    }
+
+}

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Truyện Tranh Tuổi Thơ</title>
+
+    <meta name="description"
+          content="Kho truyện tranh và truyện cổ tích tuổi thơ.">
+
+    <link rel="stylesheet"
+          href="text1.css">
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+        📚 Tuổi Thơ
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Trang chủ
+        </a>
+
+        <a href="truyentranh.html">
+            Truyện tranh
+        </a>
+
+        <a href="hoathinh.html">
+            Hoạt hình
+        </a>
+
+        <a href="kyuc.html">
+            Ký ức nhóm nhạc
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================
+     TIÊU ĐỀ
+========================= -->
+
+<section class="page-banner">
+
+    <h1>
+        📖 Truyện Tranh Tuổi Thơ
+    </h1>
+
+    <p>
+        Những câu chuyện đưa chúng ta trở về tuổi thơ.
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     DANH SÁCH TRUYỆN
+========================= -->
+
+<section class="comic-section">
+
+    <h2>
+        🌿 Kho truyện tuổi thơ
+    </h2>
+
+    <p class="comic-intro">
+        Chọn một câu chuyện để bắt đầu chuyến hành trình
+        về những ký ức ngày xưa.
+    </p>
+
+
+    <div class="comic-grid">
+
+
+        <!-- TRUYỆN 1 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h5.png" alt="Doremon">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🐱 Doremon
+                </h3>
+
+                <p>
+                    Câu chuyện về Nobita và chú mèo máy
+                    đến từ tương lai.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(0)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRUYỆN 2 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h6.png" alt="7 Viên Ngọc Rồng">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🥋 7 Viên Ngọc Rồng
+                </h3>
+
+                <p>
+                    Hành trình phiêu lưu và trưởng thành
+                    của những chiến binh.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(1)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRUYỆN 3 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h9.jpg" alt="Doremon">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🏀 Pokemon
+                </h3>
+
+                <p>
+                    Những cuộc phiêu lưu của Satoshi và những Pokémon
+                    trong thế giới đầy màu sắc.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(2)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRUYỆN 4 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h7.jpeg" alt="Thám Tử Lừng Danh Conan">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🕵️ Thám Tử Lừng Danh Conan
+                </h3>
+
+                <p>
+                    Những vụ án bí ẩn và hành trình
+                    tìm kiếm sự thật.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(3)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRUYỆN 5 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h7.png" alt="Harry Potter">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🧙 Harry Potter
+                </h3>
+
+                <p>
+                    Thế giới phép thuật và những cuộc
+                    phiêu lưu kỳ thú.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(4)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRUYỆN 6 -->
+
+        <div class="comic-card">
+
+            <div class="comic-image">
+
+                <div class="comic-placeholder">
+                    🖼️
+                    <br>
+                    <img src="h8.png" alt="Doremon">
+                </div>
+
+            </div>
+
+            <div class="comic-info">
+
+                <h3>
+                    🌟 Truyện Cổ Tích
+                </h3>
+
+                <p>
+                    Những câu chuyện cổ tích quen thuộc
+                    của tuổi thơ.
+                </p>
+
+                <button
+                    class="read-button"
+                    onclick="openStory(5)">
+
+                    📖 Đọc truyện
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     KHUNG ĐỌC TRUYỆN
+========================= -->
+
+<div id="reader"
+     class="reader">
+
+
+    <div class="reader-box">
+
+
+        <button
+            class="close-reader"
+            onclick="closeStory()">
+
+            ✕
+
+        </button>
+
+
+        <div class="reader-header">
+
+            <h2 id="storyTitle">
+                Tên truyện
+            </h2>
+
+            <p id="pageNumber">
+                Trang 1
+            </p>
+
+        </div>
+
+
+        <!-- ẢNH TRANG TRUYỆN -->
+
+        <div class="comic-page">
+
+            <div id="pageImage"
+                 class="page-placeholder">
+
+                🖼️
+
+                <br>
+
+                Bạn có thể thêm ảnh
+                từng trang truyện ở đây.
+
+            </div>
+
+        </div>
+
+
+        <!-- NỘI DUNG -->
+
+        <div class="story-text">
+
+            <p id="storyContent">
+                Nội dung truyện...
+            </p>
+
+        </div>
+
+
+        <!-- ĐIỀU KHIỂN -->
+
+        <div class="reader-controls">
+
+            <button
+                onclick="previousPage()">
+
+                ◀ Trang trước
+
+            </button>
+
+
+            <button
+                onclick="readText()">
+
+                🔊 Đọc nội dung
+
+            </button>
+
+
+            <button
+                onclick="stopReading()">
+
+                ⏹ Dừng đọc
+
+            </button>
+
+
+            <button
+                onclick="nextPage()">
+
+                Trang sau ▶
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        © 2026 Website Tuổi Thơ ❤️
+    </p>
+
+</footer>
+
+
+
+<script>
+
+/* =================================
+   DỮ LIỆU TRUYỆN
+================================= */
+
+const stories = [
+
+    {
+        title: "Doremon",
+
+        pages: [
+
+            {
+                text:
+                "Ngày xửa ngày xưa, Nobita là một cậu bé hiền lành nhưng thường gặp nhiều rắc rối. Một ngày nọ, chú mèo máy Doremon xuất hiện từ tương lai để giúp Nobita.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Doremon luôn mang theo chiếc túi thần kỳ với rất nhiều bảo bối thú vị. Nobita thường dùng chúng để giải quyết những vấn đề của mình.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Sau nhiều chuyến phiêu lưu, Nobita dần học được cách tự mình vượt qua khó khăn và biết trân trọng tình bạn.",
+
+                image: ""
+            }
+
+        ]
+    },
+
+
+    {
+        title: "7 Viên Ngọc Rồng",
+
+        pages: [
+
+            {
+                text:
+                "Son Goku bắt đầu cuộc hành trình tìm kiếm những viên ngọc rồng kỳ diệu.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Trên đường đi, Goku gặp rất nhiều người bạn và cùng họ trải qua những cuộc phiêu lưu đáng nhớ.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Qua mỗi trận chiến, Goku ngày càng mạnh mẽ và hiểu hơn về tình bạn cũng như lòng dũng cảm.",
+
+                image: ""
+            }
+
+        ]
+    },
+
+
+    {
+        title: "Slam Dunk",
+
+        pages: [
+
+            {
+                text:
+                "Hanamichi Sakuragi là một học sinh cá tính và ban đầu không hề biết nhiều về bóng rổ.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Sau khi gia nhập đội bóng, Hanamichi bắt đầu luyện tập chăm chỉ và dần yêu thích môn thể thao này.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Những người bạn trong đội đã cùng nhau tạo nên những kỷ niệm đẹp của tuổi học trò.",
+
+                image: ""
+            }
+
+        ]
+    },
+
+
+    {
+        title: "Thám Tử Lừng Danh Conan",
+
+        pages: [
+
+            {
+                text:
+                "Một cậu thám tử trung học tài giỏi bị biến thành hình dáng của một cậu bé.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Dưới thân phận mới, cậu tiếp tục phá những vụ án bí ẩn và tìm kiếm sự thật.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Mỗi vụ án là một câu chuyện mới với những manh mối bất ngờ.",
+
+                image: ""
+            }
+
+        ]
+    },
+
+
+    {
+        title: "Harry Potter",
+
+        pages: [
+
+            {
+                text:
+                "Harry nhận được một lá thư đặc biệt và biết rằng mình là một phù thủy.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Tại trường Hogwarts, Harry gặp những người bạn mới và bắt đầu cuộc sống trong thế giới phép thuật.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Tình bạn, lòng dũng cảm và sự đoàn kết giúp Harry vượt qua nhiều thử thách.",
+
+                image: ""
+            }
+
+        ]
+    },
+
+
+    {
+        title: "Truyện Cổ Tích",
+
+        pages: [
+
+            {
+                text:
+                "Ngày xửa ngày xưa, có một cô bé hiền lành luôn yêu thương mọi người xung quanh.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Một ngày nọ, cô bé gặp một thử thách lớn. Nhưng nhờ lòng tốt và sự dũng cảm, cô đã vượt qua.",
+
+                image: ""
+            },
+
+            {
+                text:
+                "Câu chuyện nhắc chúng ta rằng lòng tốt và sự tử tế luôn là những điều đáng quý.",
+
+                image: ""
+            }
+
+        ]
+    }
+
+];
+
+
+let currentStory = 0;
+
+let currentPage = 0;
+
+
+/* =================================
+   MỞ TRUYỆN
+================================= */
+
+function openStory(index) {
+
+    currentStory = index;
+
+    currentPage = 0;
+
+    document.getElementById("reader")
+        .style.display = "flex";
+
+    showPage();
+
+}
+
+
+/* =================================
+   ĐÓNG TRUYỆN
+================================= */
+
+function closeStory() {
+
+    document.getElementById("reader")
+        .style.display = "none";
+
+    stopReading();
+
+}
+
+
+/* =================================
+   HIỂN THỊ TRANG
+================================= */
+
+function showPage() {
+
+    const story =
+        stories[currentStory];
+
+    const page =
+        story.pages[currentPage];
+
+
+    document.getElementById(
+        "storyTitle"
+    ).textContent =
+        story.title;
+
+
+    document.getElementById(
+        "pageNumber"
+    ).textContent =
+        "Trang " +
+        (currentPage + 1) +
+        " / " +
+        story.pages.length;
+
+
+    document.getElementById(
+        "storyContent"
+    ).textContent =
+        page.text;
+
+
+    const image =
+        document.getElementById(
+            "pageImage"
+        );
+
+
+    if (page.image !== "") {
+
+        image.innerHTML =
+            '<img src="' +
+            page.image +
+            '" alt="Trang truyện">';
+
+    } else {
+
+        image.innerHTML =
+            "🖼️<br><br>" +
+            "Bạn chưa thêm ảnh trang này.";
+
+    }
+
+}
+
+
+/* =================================
+   TRANG TRƯỚC
+================================= */
+
+function previousPage() {
+
+    if (currentPage > 0) {
+
+        stopReading();
+
+        currentPage--;
+
+        showPage();
+
+    }
+
+}
+
+
+/* =================================
+   TRANG SAU
+================================= */
+
+function nextPage() {
+
+    const story =
+        stories[currentStory];
+
+
+    if (
+        currentPage <
+        story.pages.length - 1
+    ) {
+
+        stopReading();
+
+        currentPage++;
+
+        showPage();
+
+    }
+
+}
+
+
+/* =================================
+   ĐỌC NỘI DUNG
+================================= */
+
+function readText() {
+
+    stopReading();
+
+
+    const text =
+        document.getElementById(
+            "storyContent"
+        ).textContent;
+
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+
+    speech.lang = "vi-VN";
+
+    speech.rate = 0.9;
+
+    speech.pitch = 1;
+
+
+    window.speechSynthesis
+        .speak(speech);
+
+}
+
+
+/* =================================
+   DỪNG ĐỌC
+================================= */
+
+function stopReading() {
+
+    if (
+        "speechSynthesis"
+        in window
+    ) {
+
+        window.speechSynthesis.cancel();
+
+    }
+
+}
+
+
+/* =================================
+   BẤM ESC ĐỂ ĐÓNG
+================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeStory();
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

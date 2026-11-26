@@ -1,110 +1,134 @@
-/* ==================================================
-   VÒNG QUAY MAY MẮN
-================================================== */
-
-
-/* ==================================================
-   LẤY ELEMENT
-================================================== */
+// ==================================================
+// VÒNG QUAY TUỔI THƠ
+// ==================================================
 
 const canvas = document.getElementById("wheel");
-
-const ctx = canvas.getContext("2d");
-
 const spinButton = document.getElementById("spin");
-
-const resultText = document.getElementById("result");
-
-
-/* ==================================================
-   KIỂM TRA ELEMENT
-================================================== */
-
-if (!canvas) {
-    console.error("Không tìm thấy canvas #wheel");
-}
-
-if (!spinButton) {
-    console.error("Không tìm thấy nút #spin");
-}
-
-if (!resultText) {
-    console.error("Không tìm thấy #result");
-}
+const result = document.getElementById("result");
 
 
-/* ==================================================
-   PHẦN THƯỞNG
-================================================== */
+// ==================================================
+// VÒNG QUAY ÂM NHẠC
+// ==================================================
 
-const prizes = [
-
-    "🎵 NHẠC 1",
-
-    "🎵 NHẠC 2",
-
-    "🎵 NHẠC 3",
-
-    "🎵 NHẠC 4",
-
-    "🎵 NHẠC 5",
-
-    "🎵 NHẠC 6"
-
-];
+const musicCanvas = document.getElementById("musicWheel");
+const musicSpinButton = document.getElementById("musicSpin");
+const musicResult = document.getElementById("musicResult");
 
 
-/* ==================================================
-   MÀU SẮC
-================================================== */
+// ==================================================
+// DỮ LIỆU VÒNG QUAY TUỔI THƠ
+// ==================================================
 
-const colors = [
+const childhoodItems = [
 
-    "#ff4757",
+    {
+        name: "Truyện cổ tích",
+        icon: "📖",
+        color: "#ffb6c1"
+    },
 
-    "#ffa502",
+    {
+        name: "Doraemon",
+        icon: "🤖",
+        color: "#74b9ff"
+    },
 
-    "#2ed573",
+    {
+        name: "Tom & Jerry",
+        icon: "🐱",
+        color: "#ffeaa7"
+    },
 
-    "#1e90ff",
+    {
+        name: "BTS",
+        icon: "💜",
+        color: "#c8a2ff"
+    },
 
-    "#9b59b6",
+    {
+        name: "EXO",
+        icon: "⭐",
+        color: "#81ecec"
+    },
 
-    "#00cec9"
+    {
+        name: "Ký ức tuổi thơ",
+        icon: "🧸",
+        color: "#fd79a8"
+    }
 
 ];
 
 
-/* ==================================================
-   THÔNG SỐ
-================================================== */
+// ==================================================
+// DỮ LIỆU 6 BÀI NHẠC
+// ==================================================
 
-const total = prizes.length;
+const musicItems = [
 
-const slice = (Math.PI * 2) / total;
+    {
+        name: "Bài hát 1",
+        icon: "🎵",
+        color: "#ffb6c1",
+        music: "music/bai1.mp3"
+    },
+
+    {
+        name: "Bài hát 2",
+        icon: "🎶",
+        color: "#74b9ff",
+        music: "music/bai2.mp3"
+    },
+
+    {
+        name: "Bài hát 3",
+        icon: "🎧",
+        color: "#ffeaa7",
+        music: "music/bai3.mp3"
+    },
+
+    {
+        name: "Bài hát 4",
+        icon: "🎤",
+        color: "#c8a2ff",
+        music: "music/bai4.mp3"
+    },
+
+    {
+        name: "Bài hát 5",
+        icon: "🎸",
+        color: "#81ecec",
+        music: "music/bai5.mp3"
+    },
+
+    {
+        name: "Bài hát 6",
+        icon: "💖",
+        color: "#fd79a8",
+        music: "music/bai6.mp3"
+    }
+
+];
 
 
-/* ==================================================
-   BIẾN VÒNG QUAY
-================================================== */
+// ==================================================
+// HÀM VẼ VÒNG QUAY
+// ==================================================
 
-let rotation = 0;
+function drawWheel(canvas, items, rotation) {
 
-let spinning = false;
+    if (!canvas) return;
 
-
-/* ==================================================
-   VẼ VÒNG QUAY
-================================================== */
-
-function drawWheel() {
+    const ctx = canvas.getContext("2d");
 
     const center = canvas.width / 2;
 
-    const radius = center - 5;
+    const radius = 280;
 
+    const slice =
+        Math.PI * 2 / items.length;
 
-    /* Xóa canvas */
 
     ctx.clearRect(
         0,
@@ -114,26 +138,18 @@ function drawWheel() {
     );
 
 
-    /* ==================================================
-       VẼ 6 Ô
-    ================================================== */
+    items.forEach((item, index) => {
 
-    for (
-        let i = 0;
-        i < total;
-        i++
-    ) {
+        const start =
+            rotation +
+            index * slice;
 
-        const startAngle =
-            rotation + i * slice;
-
-        const endAngle =
-            startAngle + slice;
+        const end =
+            start +
+            slice;
 
 
-        /* ----------------------------------------------
-           Ô MÀU
-        ---------------------------------------------- */
+        // Ô màu
 
         ctx.beginPath();
 
@@ -146,22 +162,20 @@ function drawWheel() {
             center,
             center,
             radius,
-            startAngle,
-            endAngle
+            start,
+            end
         );
 
         ctx.closePath();
 
 
         ctx.fillStyle =
-            colors[i % colors.length];
+            item.color;
 
         ctx.fill();
 
 
-        /* ----------------------------------------------
-           VIỀN
-        ---------------------------------------------- */
+        // Viền
 
         ctx.strokeStyle =
             "#ffffff";
@@ -172,68 +186,70 @@ function drawWheel() {
         ctx.stroke();
 
 
-        /* ----------------------------------------------
-           CHỮ
-        ---------------------------------------------- */
+        // Chữ
 
         ctx.save();
-
 
         ctx.translate(
             center,
             center
         );
 
-
         ctx.rotate(
-            startAngle + slice / 2
+            start +
+            slice / 2
         );
 
 
         ctx.textAlign =
-            "right";
+            "center";
 
         ctx.textBaseline =
             "middle";
 
 
-        ctx.fillStyle =
-            "#ffffff";
-
+        // Icon
 
         ctx.font =
-            "bold 25px Arial";
-
-
-        ctx.shadowColor =
-            "rgba(0, 0, 0, 0.35)";
-
-        ctx.shadowBlur =
-            5;
-
+            "38px Arial";
 
         ctx.fillText(
-            prizes[i],
-            radius - 35,
-            0
+            item.icon,
+            radius * 0.65,
+            -18
+        );
+
+
+        // Tên
+
+        ctx.font =
+            "bold 18px Arial";
+
+        ctx.fillStyle =
+            "#333";
+
+        ctx.fillText(
+            item.name,
+            radius * 0.65,
+            25
         );
 
 
         ctx.restore();
 
-    }
+    });
 
 
-    /* ==================================================
-       VÒNG TRÒN Ở GIỮA
-    ================================================== */
+    // ==================================================
+    // TÂM VÒNG QUAY
+    // ==================================================
 
     ctx.beginPath();
 
     ctx.arc(
         center,
         center,
-        65,
+        68,
         0,
         Math.PI * 2
     );
@@ -246,7 +262,7 @@ function drawWheel() {
 
 
     ctx.strokeStyle =
-        "#ff9800";
+        "#ff5790";
 
     ctx.lineWidth =
         8;
@@ -254,15 +270,8 @@ function drawWheel() {
     ctx.stroke();
 
 
-    /* ==================================================
-       CHỮ QUAY
-    ================================================== */
-
-    ctx.fillStyle =
-        "#ff5722";
-
     ctx.font =
-        "bold 21px Arial";
+        "38px Arial";
 
     ctx.textAlign =
         "center";
@@ -271,15 +280,8 @@ function drawWheel() {
         "middle";
 
 
-    ctx.shadowColor =
-        "transparent";
-
-    ctx.shadowBlur =
-        0;
-
-
     ctx.fillText(
-        "QUAY",
+        "🎵",
         center,
         center
     );
@@ -287,461 +289,481 @@ function drawWheel() {
 }
 
 
-/* ==================================================
-   VẼ LẦN ĐẦU
-================================================== */
+// ==================================================
+// KHỞI TẠO VÒNG QUAY 1
+// ==================================================
 
-drawWheel();
+let rotation = 0;
 
-
-/* ==================================================
-   DỪNG TẤT CẢ NHẠC
-================================================== */
-
-function stopAllMusic() {
-
-    const audios =
-        document.querySelectorAll("audio");
+let spinning = false;
 
 
-    audios.forEach(
-        function(audio) {
+if (canvas) {
 
-            audio.pause();
-
-            audio.currentTime = 0;
-
-        }
+    drawWheel(
+        canvas,
+        childhoodItems,
+        rotation
     );
 
 }
 
 
-/* ==================================================
-   KIỂM TRA FILE NHẠC
-================================================== */
+// ==================================================
+// KHỞI TẠO VÒNG QUAY 2
+// ==================================================
 
-function checkMusic(index) {
+let musicRotation = 0;
 
-    const music =
-        document.getElementById(
-            "music" + (index + 1)
-        );
+let musicSpinning = false;
 
-
-    if (!music) {
-
-        console.error(
-            "Không tìm thấy phần tử music" +
-            (index + 1)
-        );
-
-        return null;
-
-    }
+let currentAudio = null;
 
 
-    return music;
+if (musicCanvas) {
+
+    drawWheel(
+        musicCanvas,
+        musicItems,
+        musicRotation
+    );
 
 }
 
 
-/* ==================================================
-   PHÁT NHẠC
-================================================== */
+// ==================================================
+// QUAY VÒNG TUỔI THƠ
+// ==================================================
 
-function playMusic(index) {
+if (
+    canvas &&
+    spinButton &&
+    result
+) {
 
-    /* Dừng bài cũ */
+    spinButton.addEventListener(
+        "click",
+        function () {
 
-    stopAllMusic();
+            if (spinning) return;
 
 
-    /* Lấy bài nhạc */
+            spinning = true;
 
-    const music =
-        checkMusic(index);
+            spinButton.disabled =
+                true;
 
 
-    if (!music) {
+            result.innerHTML =
+                "🎡 <strong>Đang quay...</strong>";
 
-        return;
 
-    }
+            const start =
+                rotation;
 
 
-    /* Đưa về đầu bài */
-
-    music.currentTime = 0;
-
-
-    /* Kiểm tra source */
-
-    console.log(
-        "Đang chuẩn bị phát:",
-        music.id
-    );
-
-    console.log(
-        "Nguồn nhạc:",
-        music.currentSrc || music.src
-    );
-
-
-    /* ==================================================
-       KIỂM TRA TRÌNH DUYỆT CÓ HỖ TRỢ AUDIO KHÔNG
-    ================================================== */
-
-    if (
-        music.readyState === 0
-    ) {
-
-        console.warn(
-            "File nhạc chưa được tải."
-        );
-
-    }
-
-
-    /* ==================================================
-       PHÁT
-    ================================================== */
-
-    const playPromise =
-        music.play();
-
-
-    if (
-        playPromise !== undefined
-    ) {
-
-        playPromise
-
-            .then(
-                function() {
-
-                    console.log(
-                        "Đang phát:",
-                        music.id
-                    );
-
-                }
-            )
-
-            .catch(
-                function(error) {
-
-                    console.error(
-                        "Không thể phát nhạc:",
-                        error
-                    );
-
-
-                    console.error(
-                        "File đang sử dụng:",
-                        music.currentSrc || music.src
-                    );
-
-
-                    if (
-                        error.name ===
-                        "NotSupportedError"
-                    ) {
-
-                        resultText.innerHTML =
-                            "⚠️ Không đọc được file nhạc " +
-                            (index + 1) +
-                            ".mp3";
-
-                    }
-
-                }
-            );
-
-    }
-
-}
-
-
-/* ==================================================
-   KIỂM TRA LỖI AUDIO
-================================================== */
-
-document
-    .querySelectorAll("audio")
-    .forEach(
-        function(audio) {
-
-            audio.addEventListener(
-                "error",
-                function() {
-
-                    console.error(
-                        "Lỗi file âm thanh:",
-                        audio.id,
-                        audio.src
-                    );
-
-                }
-            );
-
-        }
-    );
-
-
-/* ==================================================
-   QUAY VÒNG QUAY
-================================================== */
-
-spinButton.addEventListener(
-    "click",
-    function() {
-
-
-        /* ----------------------------------------------
-           Không cho quay liên tục
-        ---------------------------------------------- */
-
-        if (spinning) {
-
-            return;
-
-        }
-
-
-        /* ----------------------------------------------
-           Bắt đầu
-        ---------------------------------------------- */
-
-        spinning = true;
-
-        spinButton.disabled = true;
-
-
-        resultText.innerHTML =
-            "🎡 Đang quay...";
-
-
-        /* ----------------------------------------------
-           Chọn người thắng
-        ---------------------------------------------- */
-
-        const winner =
-            Math.floor(
-                Math.random() * total
-            );
-
-
-        console.log(
-            "Winner:",
-            winner + 1
-        );
-
-
-        /* ----------------------------------------------
-           Số vòng quay
-        ---------------------------------------------- */
-
-        const rounds = 6;
-
-
-        /* ----------------------------------------------
-           Mũi tên ở phía trên
-           
-           -90 độ
-        ---------------------------------------------- */
-
-        const targetAngle =
-            -Math.PI / 2
-            -
-            (
-                winner * slice
-                +
-                slice / 2
-            );
-
-
-        /* ----------------------------------------------
-           Tính khoảng cách
-        ---------------------------------------------- */
-
-        let difference =
-            targetAngle - rotation;
-
-
-        while (
-            difference < 0
-        ) {
-
-            difference +=
+            const total =
+                Math.PI * 2 * 7 +
+                Math.random() *
                 Math.PI * 2;
 
-        }
+
+            const startTime =
+                performance.now();
 
 
-        /* ----------------------------------------------
-           Góc bắt đầu
-        ---------------------------------------------- */
-
-        const startRotation =
-            rotation;
+            const duration =
+                5000;
 
 
-        /* ----------------------------------------------
-           Góc kết thúc
-        ---------------------------------------------- */
+            function animate(time) {
 
-        const finalRotation =
-            rotation
-            +
-            rounds * Math.PI * 2
-            +
-            difference;
+                const progress =
+                    Math.min(
+                        (time - startTime) /
+                        duration,
+                        1
+                    );
 
 
-        /* ----------------------------------------------
-           Thời gian quay
-        ---------------------------------------------- */
+                const ease =
+                    1 -
+                    Math.pow(
+                        1 - progress,
+                        4
+                    );
 
-        const duration =
-            5000;
-
-
-        const startTime =
-            performance.now();
-
-
-        /* ==================================================
-           ANIMATION
-        ================================================== */
-
-        function animate(currentTime) {
-
-            const elapsed =
-                currentTime - startTime;
-
-
-            let progress =
-                elapsed / duration;
-
-
-            /* ------------------------------------------
-               Giới hạn progress
-            ------------------------------------------ */
-
-            if (
-                progress >= 1
-            ) {
-
-                progress = 1;
-
-            }
-
-
-            /* ------------------------------------------
-               Hiệu ứng chậm dần
-            ------------------------------------------ */
-
-            const ease =
-                1 -
-                Math.pow(
-                    1 - progress,
-                    4
-                );
-
-
-            /* ------------------------------------------
-               Cập nhật rotation
-            ------------------------------------------ */
-
-            rotation =
-                startRotation
-                +
-                (
-                    finalRotation -
-                    startRotation
-                )
-                *
-                ease;
-
-
-            /* ------------------------------------------
-               Vẽ lại
-            ------------------------------------------ */
-
-            drawWheel();
-
-
-            /* ------------------------------------------
-               Tiếp tục animation
-            ------------------------------------------ */
-
-            if (
-                progress < 1
-            ) {
-
-                requestAnimationFrame(
-                    animate
-                );
-
-            }
-
-
-            /* ------------------------------------------
-               KẾT THÚC
-            ------------------------------------------ */
-
-            else {
 
                 rotation =
-                    finalRotation;
+                    start +
+                    total * ease;
 
 
-                drawWheel();
-
-
-                /* --------------------------------------
-                   Hiển thị kết quả
-                -------------------------------------- */
-
-                resultText.innerHTML =
-                    "🎉 Bạn trúng: "
-                    +
-                    "<strong>"
-                    +
-                    prizes[winner]
-                    +
-                    "</strong>";
-
-
-                /* --------------------------------------
-                   Phát nhạc
-                -------------------------------------- */
-
-                playMusic(
-                    winner
+                drawWheel(
+                    canvas,
+                    childhoodItems,
+                    rotation
                 );
 
 
-                /* --------------------------------------
-                   Cho quay lại
-                -------------------------------------- */
+                if (
+                    progress < 1
+                ) {
 
-                spinning = false;
+                    requestAnimationFrame(
+                        animate
+                    );
 
-                spinButton.disabled =
-                    false;
+                }
+
+                else {
+
+                    spinning =
+                        false;
+
+                    spinButton.disabled =
+                        false;
+
+                    showChildhoodResult();
+
+                }
 
             }
 
+
+            requestAnimationFrame(
+                animate
+            );
+
         }
+    );
+
+}
 
 
-        /* Bắt đầu animation */
+// ==================================================
+// KẾT QUẢ VÒNG TUỔI THƠ
+// ==================================================
 
-        requestAnimationFrame(
-            animate
-        );
+function showChildhoodResult() {
+
+    const slice =
+        Math.PI * 2 /
+        childhoodItems.length;
+
+
+    let normalized =
+        rotation %
+        (Math.PI * 2);
+
+
+    if (normalized < 0) {
+
+        normalized +=
+            Math.PI * 2;
 
     }
-);
+
+
+    const pointerAngle =
+        (
+            Math.PI * 1.5 -
+            normalized +
+            Math.PI * 2
+        )
+        %
+        (Math.PI * 2);
+
+
+    const index =
+        Math.floor(
+            pointerAngle /
+            slice
+        );
+
+
+    const selected =
+        childhoodItems[index];
+
+
+    result.innerHTML =
+        "🎉 Bạn đã quay trúng:<br><br>" +
+
+        "<strong>" +
+        selected.icon +
+        " " +
+        selected.name +
+        "</strong>" +
+
+        "<br><br>" +
+
+        "💖 Hãy cùng trở về ký ức ấy!";
+
+}
+
+
+// ==================================================
+// QUAY VÒNG ÂM NHẠC
+// ==================================================
+
+if (
+    musicCanvas &&
+    musicSpinButton &&
+    musicResult
+) {
+
+    musicSpinButton.addEventListener(
+        "click",
+        function () {
+
+            if (musicSpinning) return;
+
+
+            // Dừng bài cũ
+
+            if (currentAudio) {
+
+                currentAudio.pause();
+
+                currentAudio.currentTime =
+                    0;
+
+                currentAudio = null;
+
+            }
+
+
+            musicSpinning =
+                true;
+
+
+            musicSpinButton.disabled =
+                true;
+
+
+            musicResult.innerHTML =
+                "🎵 <strong>Đang quay nhạc...</strong>";
+
+
+            const start =
+                musicRotation;
+
+
+            const total =
+                Math.PI * 2 * 7 +
+                Math.random() *
+                Math.PI * 2;
+
+
+            const startTime =
+                performance.now();
+
+
+            const duration =
+                5000;
+
+
+            function animateMusic(time) {
+
+                const progress =
+                    Math.min(
+                        (time - startTime) /
+                        duration,
+                        1
+                    );
+
+
+                const ease =
+                    1 -
+                    Math.pow(
+                        1 - progress,
+                        4
+                    );
+
+
+                musicRotation =
+                    start +
+                    total * ease;
+
+
+                drawWheel(
+                    musicCanvas,
+                    musicItems,
+                    musicRotation
+                );
+
+
+                if (
+                    progress < 1
+                ) {
+
+                    requestAnimationFrame(
+                        animateMusic
+                    );
+
+                }
+
+                else {
+
+                    musicSpinning =
+                        false;
+
+                    musicSpinButton.disabled =
+                        false;
+
+                    showMusicResult();
+
+                }
+
+            }
+
+
+            requestAnimationFrame(
+                animateMusic
+            );
+
+        }
+    );
+
+}
+
+
+// ==================================================
+// KẾT QUẢ ÂM NHẠC
+// ==================================================
+
+function showMusicResult() {
+
+    const slice =
+        Math.PI * 2 /
+        musicItems.length;
+
+
+    let normalized =
+        musicRotation %
+        (Math.PI * 2);
+
+
+    if (normalized < 0) {
+
+        normalized +=
+            Math.PI * 2;
+
+    }
+
+
+    const pointerAngle =
+        (
+            Math.PI * 1.5 -
+            normalized +
+            Math.PI * 2
+        )
+        %
+        (Math.PI * 2);
+
+
+    const index =
+        Math.floor(
+            pointerAngle /
+            slice
+        );
+
+
+    const selected =
+        musicItems[index];
+
+
+    musicResult.innerHTML =
+        "🎉 Bạn đã quay trúng:<br><br>" +
+
+        "<strong>" +
+        selected.icon +
+        " " +
+        selected.name +
+        "</strong>" +
+
+        "<br><br>" +
+
+        "🔊 Đang phát nhạc...";
+
+
+    playMusic(selected);
+
+}
+
+
+// ==================================================
+// PHÁT NHẠC
+// ==================================================
+
+function playMusic(item) {
+
+    currentAudio =
+        new Audio(item.music);
+
+
+    currentAudio.volume =
+        1;
+
+
+    currentAudio.play()
+        .then(function () {
+
+            musicResult.innerHTML =
+                "🎉 Bạn đã quay trúng:<br><br>" +
+
+                "<strong>" +
+                item.icon +
+                " " +
+                item.name +
+                "</strong>" +
+
+                "<br><br>" +
+
+                "🔊 Đang phát nhạc...";
+
+        })
+        .catch(function (error) {
+
+            console.log(error);
+
+
+            musicResult.innerHTML =
+                "🎉 Bạn đã quay trúng:<br><br>" +
+
+                "<strong>" +
+                item.icon +
+                " " +
+                item.name +
+                "</strong>" +
+
+                "<br><br>" +
+
+                "⚠️ Không phát được nhạc.<br>" +
+
+                "Kiểm tra lại file MP3.";
+
+        });
+
+
+    currentAudio.addEventListener(
+        "ended",
+        function () {
+
+            musicResult.innerHTML =
+                "🎉 Bạn đã quay trúng:<br><br>" +
+
+                "<strong>" +
+                item.icon +
+                " " +
+                item.name +
+                "</strong>" +
+
+                "<br><br>" +
+
+                "💖 Bài hát đã kết thúc!";
+
+        }
+    );
+
+}
